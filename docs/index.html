@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoicePilot: control your PC by voice</title>
+<meta name="description" content="Hold a key, say what you want, and Claude does it on your Windows PC. Uses your own Claude API key.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233b82f6'/%3E%3Crect x='41' y='24' width='18' height='31' rx='9' fill='white'/%3E%3Cpath d='M34 49a16 16 0 0 0 32 0M50 65v9M41 74h18' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0c0e11; --panel:#17191d; --field:#262a31; --soft:#4b5360; --line:#d3d9e2;
+  --page:#eef1f5; --white:#fff; --link:#1d4ed8;
+  --idle:#6b7280; --listen:#ef4444; --work:#3b82f6; --ask:#f59e0b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:650;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.6vw,4.4rem);letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--work);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+section{padding-block:clamp(56px,8vw,96px)}
+.lead{color:var(--soft);margin-top:14px;font-size:1.1rem}
+
+header{padding-block:18px}
+header .wrap{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:1.1rem;margin-right:auto;color:inherit;text-decoration:none}
+.brand svg{width:34px;height:34px;color:var(--work)}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding-block:6px}
+nav a:hover{text-decoration:underline}
+
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:10px;background:#2563eb;color:#fff;font-weight:600;font-size:1.05rem;text-decoration:none}
+.btn:hover{background:#1d4ed8}
+.small{font-size:.95rem;color:var(--soft)}
+
+/* hero and demo */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .get{margin-top:30px;display:grid;gap:12px;justify-items:start}
+.desk{position:relative;height:420px;border-radius:14px;overflow:hidden;background:#b9cbe3;border:1px solid #9fb4d0}
+.mail{position:absolute;left:22px;right:22px;top:22px;height:226px;background:#fff;border-radius:8px;border:1px solid #9fb4d0;font-size:.92rem;overflow:hidden}
+.mail .bar{background:#f3f5f8;border-bottom:1px solid var(--line);padding:7px 14px;font-weight:600}
+.mail .row{padding:8px 14px;border-bottom:1px solid #e8ecf1;min-height:40px;color:var(--soft)}
+.mail .row b{font-weight:400;color:var(--ink)}
+.mail .body{padding:10px 14px;color:var(--ink)}
+.mail .send{position:absolute;left:14px;bottom:12px;background:#dfe5ee;color:var(--ink);padding:3px 16px;border-radius:5px}
+.sent .mail .send{background:#d6f0dd}
+.pilot{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:300px;max-width:calc(100% - 28px);display:grid;justify-items:center;gap:8px}
+.pilot .face{width:64px;height:64px;color:var(--idle);transition:color .2s}
+.bubble{width:100%;background:var(--panel);color:#f2f3f5;padding:10px 14px;border-radius:4px;font-size:.95rem;line-height:1.4}
+.bubble .st{color:#9aa1ab;font-size:.82rem}
+.bubble .he{color:#b4bac3}
+.bubble .tx{font-weight:600;font-size:1.02rem}
+.bubble div:empty,.bubble [hidden]{display:none}
+.bubble .yn{display:flex;gap:8px;margin-top:8px}
+.bubble button{font:600 .92rem/1 inherit;font-family:inherit;border:0;color:#f2f3f5;background:var(--field);padding:0 16px;min-height:36px;border-radius:3px;cursor:pointer}
+.bubble button:first-child{background:#2563eb}
+[data-s=listen] .face{color:var(--listen)}[data-s=work] .face{color:var(--work)}[data-s=ask] .face{color:var(--ask)}
+.steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.steps button{flex:1 1 100px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer}
+.steps button::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c)}
+.steps button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* how it works */
+.dark{background:var(--ink);color:#f2f3f5}
+.dark .lead{color:#aeb5c0}
+.flow{display:grid;grid-template-columns:minmax(0,1.9fr) 64px minmax(0,1fr);margin-top:44px;align-items:stretch}
+.zone{border:1px solid #39404b;border-radius:14px;padding:22px}
+.zone>strong{display:block;margin-bottom:18px;font-weight:600;color:#aeb5c0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:26px 26px}
+.pc>strong{grid-column:1/-1;margin-bottom:-8px}
+.node svg{width:44px;height:44px;display:block;margin-bottom:12px}
+.node p{color:#aeb5c0;font-size:.98rem;margin-top:5px}
+.links{display:grid;align-content:center;gap:44px}
+.links svg{width:100%;display:block}
+.cloud{background:#13233f;border-color:#2c4f8d}
+.note{margin-top:24px;color:#aeb5c0}
+
+/* phrases */
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:36px}
+.say div{border-top:1px solid #c3cbd7;padding:18px 0 22px}
+.say q{display:block;font-size:1.18rem;font-weight:600;line-height:1.35;quotes:"\201C" "\201D"}
+.say p{color:var(--soft);margin-top:4px}
+
+/* install */
+.install{background:#fff}
+ol.do{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:clamp(44px,6vw,72px);counter-reset:n}
+ol.do>li{counter-increment:n;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:center}
+ol.do h3{font-size:1.45rem;display:flex;gap:14px;align-items:baseline}
+ol.do h3::before{content:counter(n);color:#2563eb;font-variant-numeric:tabular-nums}
+ol.do .t p{margin-top:10px;padding-left:29px}
+ol.do .t .btn{margin:18px 0 0 29px}
+.pic{background:var(--page);border-radius:14px;padding:clamp(18px,3vw,34px);display:grid;justify-items:center}
+.file{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;width:100%;max-width:400px}
+.file svg{width:46px;flex:none;color:var(--work)}
+.file b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.smart{background:#0b5cad;color:#fff;padding:22px 24px;width:100%;max-width:400px;font-size:.95rem;line-height:1.45}
+.smart b{display:block;font-weight:400;font-size:1.4rem;line-height:1.2;margin-bottom:12px}
+.smart .hit{outline:3px solid #ffd34d;outline-offset:4px;border-radius:2px}
+.smart u{display:inline-block;margin-top:10px}
+.smart .foot{display:flex;justify-content:flex-end;gap:14px;margin-top:26px}
+.smart .foot span{border:1px solid #fff;padding:4px 16px}
+.cap{margin-top:14px;font-size:.92rem;color:var(--soft);text-align:center}
+.keyline{display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px}
+.keyline span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.win{border:1px solid #39404b;border-radius:8px;overflow:hidden;max-width:380px;background:var(--panel)}
+.win>span{display:block;background:#fff;color:var(--ink);font-size:.85rem;padding:6px 12px}
+
+/* controls */
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.key{display:inline-grid;place-items:center;min-width:76px;height:64px;padding:0 16px;border-radius:9px;background:#fff;border:1px solid #b8c1ce;border-bottom-width:5px;font-weight:600;font-size:1.15rem;margin-bottom:14px}
+.keys svg{width:64px;height:64px;margin-bottom:14px;display:block;color:var(--listen)}
+.keys p{color:var(--soft);margin-top:4px}
+
+/* before you start */
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.facts ul{margin:22px 0 0;padding:0;list-style:none}
+.facts li{padding:14px 0;border-top:1px solid var(--line)}
+.facts li b{font-weight:600}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+details p{padding-bottom:16px;color:var(--soft)}
+code{font-family:Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+footer{padding-block:36px;color:var(--soft);font-size:.95rem}
+
+@media(max-width:860px){
+  .hero .wrap,.facts,ol.do>li{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .links{grid-template-columns:64px 64px;justify-content:center;gap:28px;padding-block:4px}
+  .links svg{transform:rotate(90deg)}
+  .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .say{grid-template-columns:minmax(0,1fr)}
+  .pc{grid-template-columns:minmax(0,1fr)}
+  ol.do .t p{padding-left:0}ol.do .t .btn{margin-left:0}
+  .steps button{flex-basis:calc(50% - 4px)}
+  .desk{height:480px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pilot .face{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mic" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#0c0e11"/><circle cx="50" cy="50" r="44.5" fill="currentColor"/><rect x="41" y="24" width="18" height="31" rx="9" fill="#fff"/><path d="M34 49a16 16 0 0 0 32 0M50 65v9M41 74h18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="there" viewBox="0 0 64 24"><path d="M6 12h48M44 4l10 8-10 8" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 64 24"><path d="M58 12H10M20 4L10 12l10 8" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header><div class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mic"/></svg>VoicePilot</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#say">What to say</a><a href="#install">Install</a><a href="#know">Privacy and cost</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Hold a key, <br>say it, and <br>your PC does it.</h1>
+    <p class="lead">VoicePilot is a small microphone that sits on your Windows desktop. Tell it what you want, and Claude opens the apps, clicks and types for you.</p>
+    <div class="get">
+      <a class="btn dl" href="#install">Download for Windows</a>
+      <p class="small">175 MB, for 64-bit Windows 10 or 11. You need your own Claude API key, and Anthropic bills you for what you use.</p>
+    </div>
+  </div>
+  <div>
+    <div class="desk" id="demo" data-s="idle">
+      <div class="mail" aria-hidden="true">
+        <div class="bar">New message</div>
+        <div class="row">To: <b id="to"></b></div>
+        <div class="row">Subject: <b id="su"></b></div>
+        <div class="body" id="bo"></div>
+        <span class="send" id="se">Send</span>
+      </div>
+      <div class="pilot">
+        <div class="bubble" aria-live="polite">
+          <div class="st" id="st"></div><div class="he" id="he"></div><div class="tx" id="tx"></div>
+          <div class="yn" id="yn" hidden><button type="button" id="yes">Yes, do it</button><button type="button" id="no">No</button></div>
+        </div>
+        <svg class="face" aria-hidden="true"><use href="#mic"/></svg>
+      </div>
+    </div>
+    <div class="steps" role="group" aria-label="Demo: what each colour means">
+      <button type="button" data-go="idle" style="--c:var(--idle)">Ready</button>
+      <button type="button" data-go="listen" style="--c:var(--listen)">Listening</button>
+      <button type="button" data-go="work" style="--c:var(--work)">Working</button>
+      <button type="button" data-go="ask" style="--c:var(--ask)">Asking</button>
+    </div>
+  </div>
+</div></div>
+
+<section class="dark" id="how"><div class="wrap">
+  <h2>What happens when you talk</h2>
+  <p class="lead">Your voice stays on your PC. Your words and pictures of your main screen go to Claude, which sends back the next step until the job is done.</p>
+  <div class="flow">
+    <div class="zone pc"><strong>On your PC</strong>
+      <div class="node"><svg style="color:var(--listen)" aria-hidden="true"><use href="#mic"/></svg><h3>You speak</h3><p>Hold the talk key, or click the mic to keep it listening.</p></div>
+      <div class="node"><svg viewBox="0 0 44 44" fill="none" stroke="#f2f3f5" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 22v0M10 15v14M16 8v28M22 17v10"/><path d="M29 14h11M29 22h11M29 30h7"/></svg><h3>Speech becomes text</h3><p>This runs on your PC, so the sound is never sent anywhere.</p></div>
+      <div class="node"><svg viewBox="0 0 44 44" fill="none" stroke="#f2f3f5" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="38" height="25" rx="3"/><path d="M15 39h14M22 32v7" stroke-linecap="round"/></svg><h3>It takes a picture of the screen</h3><p>Your main monitor only, and only when you make a request.</p></div>
+      <div class="node"><svg viewBox="0 0 44 44" fill="#f2f3f5" aria-hidden="true"><path d="M11 5l23 19-11 1.6 6.4 12-5.4 2.8-6.3-12.2-7 7.4z"/></svg><h3>It clicks and types</h3><p>Move the mouse yourself and it pauses. Press Esc and it stops.</p></div>
+    </div>
+    <div class="links" aria-hidden="true"><svg viewBox="0 0 64 24"><use href="#there"/></svg><svg viewBox="0 0 64 24"><use href="#back"/></svg></div>
+    <div class="zone cloud"><strong>At Anthropic</strong>
+      <div class="node"><svg viewBox="0 0 44 44" fill="none" stroke="#93c5fd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h34v22H21l-9 8v-8H5z"/><path d="M13 17h18M13 23h11"/></svg><h3>Claude decides the next step</h3><p>It starts on a fast model and moves to a stronger one for hard tasks. You can also pick one yourself.</p></div>
+    </div>
+  </div>
+  <p class="note">Some requests send a little more. If you ask it to read a page or your clipboard, that text goes to Claude too.</p>
+</div></section>
+
+<section id="say"><div class="wrap">
+  <h2>Things to say</h2>
+  <p class="lead">Use your own words. These are examples, not commands to memorise.</p>
+  <div class="say">
+    <div><q>Open Spotify and play something relaxing</q><p>Opens any installed app or website, then works inside it.</p></div>
+    <div><q>Snap Chrome to the left</q><p>Moves, resizes, switches to or closes windows.</p></div>
+    <div><q>Read this page to me</q><p>Reads or sums up the window you are in, even the part you'd have to scroll to.</p></div>
+    <div><q>Open my latest download</q><p>Looks in Desktop, Documents, Downloads and Pictures.</p></div>
+    <div><q>Set a 10 minute timer</q><p>Says timers and reminders out loud and shows a notification.</p></div>
+    <div><q>Take a screenshot</q><p>Saves it in your Pictures folder, under Screenshots.</p></div>
+    <div><q>Set the volume to 30 percent</q><p>Changes the volume, pauses, and skips tracks.</p></div>
+    <div><q>Remember that I use Chrome</q><p>Keeps it for next time. You can edit the list in Settings.</p></div>
+  </div>
+</div></section>
+
+<section class="install" id="install"><div class="wrap">
+  <h2>Install it</h2>
+  <p class="lead">You need a 64-bit PC with Windows 10 (version 2004 or newer) or Windows 11, and a microphone.</p>
+  <ol class="do">
+    <li><div class="t"><h3>Download the installer</h3><p>It has everything in one file. You don't need to install Python or anything else.</p><a class="btn dl" href="#install">Download for Windows</a><p class="small" id="wait" hidden>The download starts working once this page is on GitHub and the installer is added to a release.</p></div>
+      <div class="pic"><div class="file"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mic"/></svg><span><b>VoicePilot-Setup-1.0.0.exe</b><span class="small">In your Downloads folder, 175 MB</span></span></div></div></li>
+    <li><div class="t"><h3>Get past the Windows warning</h3><p>Windows shows this for apps that aren't signed, and VoicePilot isn't. If you trust where you got it, click <b>More info</b>, then <b>Run anyway</b>.</p><p>Some antivirus programs may warn you as well.</p></div>
+      <div class="pic"><div class="smart" role="img" aria-label="Drawing of the Windows warning, with More info and then Run anyway marked"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="hit">More info</u><div class="foot"><span class="hit">Run anyway</span><span>Don't run</span></div></div><p class="cap">A drawing of the warning. Run anyway appears after you click More info.</p></div></li>
+    <li><div class="t"><h3>Create your Claude API key</h3><p>The key is like a password that lets VoicePilot use Claude on your account. Make one in the <a href="https://platform.claude.com/settings/keys">Claude Console</a>, and add some credit there.</p><p>Keep the key private. While you're there, set a spending limit.</p></div>
+      <div class="pic"><div class="keyline"><span>Sign in to the Claude Console</span><span>Add credit under Billing</span><span>Open API keys and create a key</span><span>Copy it straight away</span></div></div></li>
+    <li><div class="t"><h3>Fill in the welcome screen</h3><p>Paste your key, then choose your microphone, talk key and monthly spending cap. Click <b>Start</b>.</p><p>When the grey mic appears on your desktop, hold F8 (or the key you picked) and talk.</p></div>
+      <div class="pic"><div class="win"><span>VoicePilot settings</span><img src="img/welcome.png" width="436" height="514" alt="The welcome screen, with boxes for the Claude API key, microphone, talk key and monthly spending cap"></div></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The controls</h2>
+  <div class="keys">
+    <div><span class="key">F8</span><h3>Hold and talk</h3><p>Let go when you're finished. Tap it to keep listening instead.</p></div>
+    <div><span class="key">Esc</span><h3>Stop</h3><p>Ends the task straight away, or stops it talking.</p></div>
+    <div><svg aria-hidden="true"><use href="#mic"/></svg><h3>Click the mic</h3><p>Keeps listening with no key held. Drag it to move it.</p></div>
+    <div><span class="key">Right-click</span><h3>Open the menu</h3><p>Type a request, see this month's spending, or open Settings.</p></div>
+  </div>
+</div></section>
+
+<section class="install" id="know"><div class="wrap facts">
+  <div>
+    <h2>Before you use it</h2>
+    <ul>
+      <li><b>Your screen is shared while it works.</b> Pictures of your main monitor go to Anthropic during a task. Close anything private first.</li>
+      <li><b>It can make mistakes.</b> It uses your real mouse and keyboard, so watch it around anything important.</li>
+      <li><b>It asks first when it recognises a risk,</b> such as sending, buying or deleting. Some apps hide what their buttons do, so it can miss one.</li>
+      <li><b>You pay for what you use.</b> The monthly cap in VoicePilot is based on its own estimate, so set a limit in the Claude Console too.</li>
+      <li><b>The mic stays open while the app runs.</b> Sound is thrown away unless you hold the talk key, turn the mic on, or turn on hands-free.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Questions</h2>
+    <div style="margin-top:22px">
+      <details><summary>Does my Claude subscription cover it?</summary><p>API use is billed separately from most Claude plans. Check the Billing page in the Claude Console to see what your account has.</p></details>
+      <details><summary>Where is my API key kept?</summary><p>In Windows Credential Manager on your PC, under "VoicePilot". It is sent only to Anthropic, to use Claude.</p></details>
+      <details><summary>Does it work on a Mac or phone?</summary><p>No. It only runs on 64-bit Windows.</p></details>
+      <details><summary>What can't it do?</summary><p>It sees only your main monitor, can't control programs running as administrator, and won't type in password boxes it can detect.</p></details>
+      <details><summary>How do I remove it?</summary><p>Uninstall it from Windows Settings, under Apps. Your settings stay in <code>%USERPROFILE%\.voicepilot</code> and your key stays in Credential Manager, so delete those too if you want nothing left.</p></details>
+      <details><summary>How do I check the download is genuine?</summary><p>Run <code>Get-FileHash</code> on the file in PowerShell. Version 1.0.0 should show <code>5215DAF0A61D27AD9CFCA0158B1403EEE939549C3E61ABCC54A74AB920B1FBBA</code></p></details>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">VoicePilot 1.0.0. An independent project, not made or endorsed by Anthropic. <a id="src" href="#top" hidden>View on GitHub</a></div></footer>
+
+<script>
+// The page works out its own GitHub address, so no name has to be written into it.
+(function(){
+  var host = location.hostname, repo = location.pathname.split('/')[1];
+  if (/\.github\.io$/.test(host) && repo) {
+    var base = 'https://github.com/' + host.split('.')[0] + '/' + repo;
+    document.querySelectorAll('.dl').forEach(function(a){ a.href = base + '/releases/latest/download/VoicePilot-Setup-1.0.0.exe'; });
+    var s = document.getElementById('src'); s.href = base; s.hidden = false;
+  } else document.getElementById('wait').hidden = false;
+})();
+
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, demo = $('demo'), timer;
+  var said = '\u201CEmail Sam that I\u2019m running ten minutes late\u201D';
+  var mail = ['Sam', 'Running late', 'Hi Sam, I\u2019m running about ten minutes late. See you soon.'], none = ['', '', ''];
+  var S = {
+    idle:   {st:'Hold F8 to talk', he:'', tx:'', mail:none},
+    listen: {st:'Listening', he:said, tx:'', mail:none},
+    work:   {st:'Typing', he:said, tx:'', mail:mail},
+    ask:    {st:'Say yes or no, or tell me what to do', he:'', tx:'Send this email to Sam?', mail:mail, yn:1},
+    sent:   {st:'', he:'', tx:'Sent. Sam knows you\u2019ll be ten minutes late.', mail:mail, look:'idle', send:'Sent'},
+    draft:  {st:'', he:'', tx:'Okay, I left it as a draft.', mail:mail, look:'idle'}
+  };
+  function go(k){
+    var s = S[k], look = s.look || k;
+    demo.dataset.s = look; demo.classList.toggle('sent', k === 'sent');
+    $('st').textContent = s.st; $('he').textContent = s.he; $('tx').textContent = s.tx; $('yn').hidden = !s.yn;
+    $('to').textContent = s.mail[0]; $('su').textContent = s.mail[1]; $('bo').textContent = s.mail[2]; $('se').textContent = s.send || 'Send';
+    document.querySelectorAll('[data-go]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.go === look); });
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ clearTimeout(timer); go(b.dataset.go); }; });
+  $('yes').onclick = function(){ go('sent'); }; $('no').onclick = function(){ go('draft'); };
+  go('idle');
+  // plays through once, then waits at the question, the way the app does
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go('ask');
+  var order = ['listen', 'work', 'ask'], i = 0;
+  (function next(){ timer = setTimeout(function(){ go(order[i++]); if (i < order.length) next(); }, 2200); })();
+})();
+</script>
+</body>
+</html>
