@@ -1,70 +1,49 @@
-# VoicePilot
+<p align="center"><img src="docs/img/banner.png" alt="VoicePilot. Hold a key, say it, and your PC does it. A voice assistant for Windows, powered by Claude."></p>
 
-Hold a key, say what you want, and Claude does it on your PC.
+<p align="center"><a href="../../releases/latest/download/VoicePilot.zip"><img src="docs/img/button.png" width="300" alt="Download for Windows"></a></p>
 
-**[Download the installer](../../releases/latest)** for 64-bit Windows 10 or 11. You need your own Claude API key.
+<p align="center">One zip, 175 MB, for 64-bit Windows 10 or 11. You need your own Claude API key.</p>
 
-![The welcome screen, asking for a Claude API key, microphone, talk key and monthly spending cap](docs/img/welcome.png)
+## What it is
 
-## Install
-Needs 64-bit Windows 10 (version 2004 or newer) or Windows 11, and a microphone.
+VoicePilot is a small microphone that sits on your desktop. Hold F8 and say what you want. Claude looks at your screen, then opens the apps, clicks and types to get it done.
 
-1. Run `VoicePilot-Setup-1.0.0.exe`. It is not signed, so Windows may say "Windows protected your PC". If you trust where
-   you got it, click More info, then Run anyway.
-2. Create your own API key at https://platform.claude.com/ (API use is paid separately from most Claude plans).
-3. Open VoicePilot, paste the key in the welcome window, choose your microphone, talk key and monthly cap, then click Start.
+The mic's colour tells you what it's doing: grey is ready, red is listening, blue is working, and amber means it has a question for you.
 
-To remove it, use Windows Settings, Apps. That leaves your settings in `%USERPROFILE%\.voicepilot` and your key in Windows
-Credential Manager under "VoicePilot", so delete those too if you want nothing left.
+<p align="center"><img src="docs/img/demo.gif" width="760" alt="Animated drawing: someone asks VoicePilot to email Sam. It writes the email, asks before sending it, then sends it."></p>
 
-F8 below means the talk key you chose.
+## What you can say
+
+| | |
+|---|---|
+| <img src="docs/img/windows.png" alt="Snap my browser to the left"><br>**Tidy up your windows.** Open, close, move and resize apps without touching the mouse. | <img src="docs/img/read.png" alt="Read this page to me"><br>**Have things read to you.** Hear a whole page, or a short summary. |
+| <img src="docs/img/files.png" alt="Open my latest download"><br>**Find your files.** It looks in Desktop, Documents, Downloads and Pictures. | <img src="docs/img/remind.png" alt="Set a 10 minute timer"><br>**Stay on time.** Timers and reminders are spoken out loud and shown on screen. |
+
+You can also ask it to write an email, look something up, play music, change the volume, take a screenshot, or remember how you like things done.
+
+## Install it
+
+<p align="center"><img src="docs/img/steps.png" alt="Three steps: download the zip, double-click Install VoicePilot, then talk"></p>
+
+1. **[Download VoicePilot.zip](../../releases/latest/download/VoicePilot.zip)** and open it.
+2. **Double-click Install VoicePilot.** If you see "Windows protected your PC", click **More info**, then **Run anyway**. Windows says this because the installer isn't signed.
+3. **Paste in your Claude API key.** You can [create one here](https://platform.claude.com/settings/keys). Then hold F8 and talk.
 
 ## Controls
+
 | Do this | What happens |
 |---|---|
-| Hold F8 and talk | Gives it a request; while it is working, corrects it |
-| Drag the mic | Moves it; it remembers where you left it |
-| Click the speaker beside the mic | Turns talking out loud on or off. Answers still show as text |
-| Right-click the mic | Type a request, Auto / Fast / Smart, this month's spending, Settings, Close |
-| Click the mic, press Esc or say "stop" while it is talking | Quiets it |
-| Click the mic, or tap F8 | Keeps listening, no key needed, until a minute of quiet. Click, tap or say "stop listening" to end it sooner |
-| Click the mic while it is blue | Stops the task |
-| Esc, or say "stop" while holding F8 | Stops it |
-| Move the mouse yourself | It pauses at its next action |
-| When it asks permission | Say "yes", "no", or what to do ("click Next"). It listens for the answer even if the mic was off. Tapping F8 or the buttons also work |
-| Say "click Send" yourself | Counts as permission for that one click, so it does not ask |
-| "Take a screenshot", "save this window to my photos" | Saves a picture file in Pictures, Screenshots folder. "Where's my screenshot?" opens it |
-| "Make youtube.com an app" | Puts an icon on your desktop that opens the site in its own Chrome window |
-| "Minimize this", "snap Chrome left", "close Spotify", "make it medium" | Moves, sizes, switches to or closes a window. It can still ask you to save |
-| "Next song", "set the volume to 30 percent" | Controls music and sound |
-| "What's on my clipboard?", "copy that" | Reads or fills the clipboard, only when you ask. The text is never logged |
-| "Read this page to me", "summarize this" | Reads all the text of the window in use, even what is scrolled out of view. Password boxes are skipped |
-| "Open my latest download", "find my resume" | Looks in Desktop, Documents, Downloads and Pictures only. Asks before opening programs or scripts, and never deletes |
-| "Remind me at 5 to call Sam", "set a 10 minute timer", "what timers do I have?", "cancel the first one" | Says it out loud and shows a Windows notification |
-| "Write a prompt in Claude asking for ..." | Types it and leaves it unsent. Add "and send it" to send it too |
-| Auto / Fast / Smart | Auto starts on Fast (Claude Haiku 5.5) and moves to Smart (Claude Sonnet 5.6, slower and dearer) for puzzles and hard tasks |
-| Say "remember..." | Saves an instruction for next time; say "forget..." or edit the list in Settings to remove it |
-| Settings | Key, cap, microphone, hands-free wake word, spoken replies, words it mishears |
+| Hold F8 | It listens until you let go |
+| Tap F8, or click the mic | It keeps listening until you turn it off, or after a minute of quiet |
+| Press Esc | It stops |
+| Move the mouse | It pauses and lets you take over |
+| Right-click the mic | Type a request, see this month's spending, or open Settings |
 
 ## Good to know
-- While a task runs, pictures of your main screen go to Anthropic. Close anything private first.
-- Speech is turned into text on this PC. The microphone stays open while the app runs, but sound is thrown away
-  unless you hold F8, turn on the mic button, or turn on hands-free. With the mic button on, a TV or another person
-  can be taken as a request, or as a yes while it is asking.
-- It asks before clicking buttons it recognises as send, buy, delete and similar, and will not type in password
-  fields it can detect. Some apps hide their button names, so watch it around anything important.
-- The cap uses the app's own estimate of cost. Set a spending limit in the Claude Console as well.
-- It sees the main monitor only, and cannot control programs running as administrator.
 
-- Reminders survive a restart, but VoicePilot has to be open for them to go off on time. Any it missed are read out the next
-  time it opens.
-- "Ugh", "um" and the like are ignored. If you stop partway ("open the..."), it waits about 2 seconds for the rest.
-- "cloud", "claw", "clog" and "quad" become "Claude" only where an app name belongs ("open cloud"), so "Google Cloud"
-  still works. Other words you add to the list in Settings are changed everywhere.
+- **Your screen is shared while it works.** Pictures of your main monitor go to Anthropic, the company that makes Claude. Close anything private first. Your voice is turned into text on your own PC.
+- **You pay Anthropic for what you use.** You can set a monthly cap in VoicePilot. It's based on an estimate, so set a limit in the Claude Console too.
+- **It asks before risky steps it recognises,** such as sending, buying or deleting. It can still make mistakes, so watch it around anything important.
+- **To remove it,** open Windows Settings, then Apps. Your settings stay in `%USERPROFILE%\.voicepilot` and your key stays in Windows Credential Manager, so delete those too if you want nothing left.
 
-## Files
-Saved instructions are in `instructions.txt` and the task log is in `logs` (kept 14 days). The log includes what you
-asked for and each step, but only the length of anything typed. Turn it off in Settings.
-
-Settings, spending, the speech model and `voicepilot.log` are in `%USERPROFILE%\.voicepilot`.
-The API key is in Windows Credential Manager under "VoicePilot".
+VoicePilot is an independent project, not made or endorsed by Anthropic.
