@@ -83,10 +83,10 @@ nav a:hover{text-decoration:underline}
 .note{margin-top:24px;color:#aeb5c0}
 
 /* phrases */
-.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:36px}
-.say div{border-top:1px solid #c3cbd7;padding:18px 0 22px}
-.say q{display:block;font-size:1.18rem;font-weight:600;line-height:1.35;quotes:"\201C" "\201D"}
-.say p{color:var(--soft);margin-top:4px}
+
+.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;margin-top:40px}
+.scenes figure{margin:0}.scenes img{border-radius:14px;margin-bottom:16px}.scenes p{color:var(--soft);margin-top:4px}
+.also{margin-top:44px;font-size:1.1rem}
 
 /* install */
 .install{background:#fff}
@@ -138,7 +138,7 @@ footer{padding-block:36px;color:var(--soft);font-size:.95rem}
   .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
-  .say{grid-template-columns:minmax(0,1fr)}
+  .scenes{grid-template-columns:minmax(0,1fr)}
   .pc{grid-template-columns:minmax(0,1fr)}
   ol.do .t p{padding-left:0}ol.do .t .btn{margin-left:0}
   .steps button{flex-basis:calc(50% - 4px)}
@@ -214,27 +214,24 @@ footer{padding-block:36px;color:var(--soft);font-size:.95rem}
 </div></section>
 
 <section id="say"><div class="wrap">
-  <h2>Things to say</h2>
-  <p class="lead">Use your own words. These are examples, not commands to memorise.</p>
-  <div class="say">
-    <div><q>Open Spotify and play something relaxing</q><p>Opens any installed app or website, then works inside it.</p></div>
-    <div><q>Snap Chrome to the left</q><p>Moves, resizes, switches to or closes windows.</p></div>
-    <div><q>Read this page to me</q><p>Reads or sums up the window you are in, even the part you'd have to scroll to.</p></div>
-    <div><q>Open my latest download</q><p>Looks in Desktop, Documents, Downloads and Pictures.</p></div>
-    <div><q>Set a 10 minute timer</q><p>Says timers and reminders out loud and shows a notification.</p></div>
-    <div><q>Take a screenshot</q><p>Saves it in your Pictures folder, under Screenshots.</p></div>
-    <div><q>Set the volume to 30 percent</q><p>Changes the volume, pauses, and skips tracks.</p></div>
-    <div><q>Remember that I use Chrome</q><p>Keeps it for next time. You can edit the list in Settings.</p></div>
+  <h2>Just say what you want</h2>
+  <p class="lead">Use your own words. There are no commands to learn.</p>
+  <div class="scenes">
+    <figure><img src="img/windows.png" width="1280" height="840" loading="lazy" alt="Two windows side by side, with the request: Snap my browser to the left"><figcaption><h3>Tidy up your windows</h3><p>Open, close, move and resize apps without touching the mouse.</p></figcaption></figure>
+    <figure><img src="img/read.png" width="1280" height="840" loading="lazy" alt="An article being read out, with the request: Read this page to me"><figcaption><h3>Have things read to you</h3><p>Hear a whole page or a short summary, even the part you'd have to scroll to.</p></figcaption></figure>
+    <figure><img src="img/files.png" width="1280" height="840" loading="lazy" alt="A Downloads folder with the newest file picked out, with the request: Open my latest download"><figcaption><h3>Find your files</h3><p>It looks in Desktop, Documents, Downloads and Pictures.</p></figcaption></figure>
+    <figure><img src="img/remind.png" width="1280" height="840" loading="lazy" alt="A clock with ten minutes marked, with the request: Set a 10 minute timer"><figcaption><h3>Stay on time</h3><p>Timers and reminders are spoken out loud and shown on screen.</p></figcaption></figure>
   </div>
+  <p class="also">You can also ask it to write an email, look something up, play music, change the volume, take a screenshot, or remember how you like things done.</p>
 </div></section>
 
 <section class="install" id="install"><div class="wrap">
   <h2>Install it</h2>
   <p class="lead">You need a 64-bit PC with Windows 10 (version 2004 or newer) or Windows 11, and a microphone.</p>
   <ol class="do">
-    <li><div class="t"><h3>Download the installer</h3><p>It has everything in one file. You don't need to install Python or anything else.</p><a class="btn dl" href="#install">Download for Windows</a><p class="small" id="wait" hidden>The download starts working once this page is on GitHub and the installer is added to a release.</p></div>
-      <div class="pic"><div class="file"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mic"/></svg><span><b>VoicePilot-Setup-1.0.0.exe</b><span class="small">In your Downloads folder, 175 MB</span></span></div></div></li>
-    <li><div class="t"><h3>Get past the Windows warning</h3><p>Windows shows this for apps that aren't signed, and VoicePilot isn't. If you trust where you got it, click <b>More info</b>, then <b>Run anyway</b>.</p><p>Some antivirus programs may warn you as well.</p></div>
+    <li><div class="t"><h3>Download and open the zip</h3><p>It's one file with everything in it. You don't need to install anything else first.</p><a class="btn dl" href="#install">Download for Windows</a><p class="small" id="wait" hidden>The download starts working once this page is on GitHub and the installer is added to a release.</p></div>
+      <div class="pic"><div class="file"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mic"/></svg><span><b>VoicePilot.zip</b><span class="small">In your Downloads folder, 175 MB</span></span></div></div></li>
+    <li><div class="t"><h3>Double-click Install VoicePilot</h3><p>It's inside the zip. If Windows asks whether to run it or extract everything, click <b>Run</b>.</p><p>You'll probably see the warning shown here. Windows shows this for apps that aren't signed, and VoicePilot isn't. If you trust where you got it, click <b>More info</b>, then <b>Run anyway</b>.</p><p>Some antivirus programs may warn you as well.</p></div>
       <div class="pic"><div class="smart" role="img" aria-label="Drawing of the Windows warning, with More info and then Run anyway marked"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="hit">More info</u><div class="foot"><span class="hit">Run anyway</span><span>Don't run</span></div></div><p class="cap">A drawing of the warning. Run anyway appears after you click More info.</p></div></li>
     <li><div class="t"><h3>Create your Claude API key</h3><p>The key is like a password that lets VoicePilot use Claude on your account. Make one in the <a href="https://platform.claude.com/settings/keys">Claude Console</a>, and add some credit there.</p><p>Keep the key private. While you're there, set a spending limit.</p></div>
       <div class="pic"><div class="keyline"><span>Sign in to the Claude Console</span><span>Add credit under Billing</span><span>Open API keys and create a key</span><span>Copy it straight away</span></div></div></li>
@@ -272,7 +269,7 @@ footer{padding-block:36px;color:var(--soft);font-size:.95rem}
       <details><summary>Does it work on a Mac or phone?</summary><p>No. It only runs on 64-bit Windows.</p></details>
       <details><summary>What can't it do?</summary><p>It sees only your main monitor, can't control programs running as administrator, and won't type in password boxes it can detect.</p></details>
       <details><summary>How do I remove it?</summary><p>Uninstall it from Windows Settings, under Apps. Your settings stay in <code>%USERPROFILE%\.voicepilot</code> and your key stays in Credential Manager, so delete those too if you want nothing left.</p></details>
-      <details><summary>How do I check the download is genuine?</summary><p>Run <code>Get-FileHash</code> on the file in PowerShell. Version 1.0.0 should show <code>5215DAF0A61D27AD9CFCA0158B1403EEE939549C3E61ABCC54A74AB920B1FBBA</code></p></details>
+      <details><summary>How do I check the download is genuine?</summary><p>Take <code>Install VoicePilot.exe</code> out of the zip and run <code>Get-FileHash</code> on it in PowerShell. Version 1.0.0 should show <code>5215DAF0A61D27AD9CFCA0158B1403EEE939549C3E61ABCC54A74AB920B1FBBA</code></p></details>
     </div>
   </div>
 </div></section>
@@ -286,7 +283,7 @@ footer{padding-block:36px;color:var(--soft);font-size:.95rem}
   var host = location.hostname, repo = location.pathname.split('/')[1];
   if (/\.github\.io$/.test(host) && repo) {
     var base = 'https://github.com/' + host.split('.')[0] + '/' + repo;
-    document.querySelectorAll('.dl').forEach(function(a){ a.href = base + '/releases/latest/download/VoicePilot-Setup-1.0.0.exe'; });
+    document.querySelectorAll('.dl').forEach(function(a){ a.href = base + '/releases/latest/download/VoicePilot.zip'; });
     var s = document.getElementById('src'); s.href = base; s.hidden = false;
   } else document.getElementById('wait').hidden = false;
 })();
